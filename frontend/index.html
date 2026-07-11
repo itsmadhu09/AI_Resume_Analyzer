@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Resume Analyzer</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="vanta-bg"></div>
+
+<div class="app">
+
+  <header class="hero">
+    <div class="badge">✨ Powered by Gemini AI</div>
+    <h1>AI Resume Analyzer</h1>
+    <p>Upload your resume, get an instant score, skill breakdown, and AI-written feedback.</p>
+  </header>
+
+  <section class="glass upload-card" id="uploadCard">
+    <div class="dropzone" id="dropzone">
+      <input type="file" id="fileInput" accept="application/pdf" hidden />
+      <div class="drop-icon">📄</div>
+      <p id="dropText">Drag & drop your resume PDF here, or <span class="link">browse</span></p>
+      <p id="fileName" class="file-name"></p>
+    </div>
+
+    <textarea id="jobDescription" placeholder="Paste a job description here (optional) — get a match score and see missing skills..."></textarea>
+
+    <button id="analyzeBtn" class="primary-btn" disabled>
+      <span id="btnText">Analyze Resume</span>
+      <span id="btnSpinner" class="spinner hidden"></span>
+    </button>
+
+    <p id="errorMsg" class="error-msg hidden"></p>
+  </section>
+
+  <section id="results" class="results hidden">
+
+    <div class="metrics-row">
+      <div class="glass metric-card">
+        <div class="metric-value" id="resumeScore">0</div>
+        <div class="metric-label">Resume Score</div>
+        <div class="progress-track"><div class="progress-fill" id="resumeScoreBar"></div></div>
+      </div>
+      <div class="glass metric-card">
+        <div class="metric-value" id="skillsCount">0</div>
+        <div class="metric-label">Skills Detected</div>
+      </div>
+      <div class="glass metric-card" id="matchCard">
+        <div class="metric-value" id="matchScore">—</div>
+        <div class="metric-label">Job Match</div>
+        <div class="progress-track"><div class="progress-fill match" id="matchScoreBar"></div></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="glass panel">
+        <h3>✅ Detected Skills</h3>
+        <div class="chips" id="skillsChips"></div>
+      </div>
+
+      <div class="glass panel">
+        <h3>🎯 Job Match Breakdown</h3>
+        <div id="matchBreakdown">
+          <p class="muted">Paste a job description above to see matching and missing skills.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass panel">
+      <h3>🤖 AI Feedback</h3>
+      <p id="aiSummary" class="ai-summary"></p>
+      <p id="aiError" class="error-msg hidden" style="text-align:left;"></p>
+      <div class="grid-2">
+        <div>
+          <h4>Strengths</h4>
+          <ul id="aiStrengths" class="ai-list"></ul>
+        </div>
+        <div>
+          <h4>Improvements</h4>
+          <ul id="aiImprovements" class="ai-list"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass panel">
+      <h3>📄 Extracted Resume Text</h3>
+      <details>
+        <summary>Show / hide raw text</summary>
+        <pre id="resumeText" class="resume-text"></pre>
+      </details>
+    </div>
+
+  </section>
+
+  <footer>
+    Built with FastAPI · Gemini AI · Vanta.js
+  </footer>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r121/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta/dist/vanta.waves.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
